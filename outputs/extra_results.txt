@@ -1,0 +1,9 @@
+weight_grid_step = 0.0500
+weightings_tested = 171
+districts_ever_in_top10 = 25
+districts_in_top10_every_weighting = 1
+shortlist_below_pool_mean_income = 2
+tier2_districts_with_filled_internet = 7
+measured_only_overlap_with_base = 9
+measured_only_new_ids = 1145
+base_ids_lost_when_measured_only = 1125

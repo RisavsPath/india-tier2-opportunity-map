@@ -1,0 +1,11 @@
+district_id,state,district,per_capita_income_inr,pool_mean_income_inr,income_vs_pool_pct,below_pool_mean
+1225,West Bengal,Jainagar,107391,85338.1682,25.8417,no
+1130,Tamil Nadu,Jaigarh,106758,85338.1682,25.0999,no
+1150,Kerala,Surnagar,122716,85338.1682,43.7997,no
+1146,Kerala,Shivgarh,164959,85338.1682,93.3004,no
+1123,Tamil Nadu,Devora,89329,85338.1682,4.6765,no
+1148,Kerala,Devganj,126746,85338.1682,48.5221,no
+1210,Odisha,Bhaur,76130,85338.1682,-10.7902,yes
+1125,Tamil Nadu,Lakpally,128854,85338.1682,50.9922,no
+1142,Kerala,Laknagar,86613,85338.1682,1.4939,no
+1167,Punjab,Ramwada,72539,85338.1682,-14.9982,yes

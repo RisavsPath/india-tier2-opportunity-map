@@ -16,6 +16,8 @@ python3 generate_data.py
 python3 code/part_a.py
 python3 code/part_b.py
 python3 code/part_c.py
+python3 code/extras.py             # optional: additional analysis
+python3 code/check_submission.py   # optional: pre-submit self-check
 ```
 
 `generate_data.py` writes `data/`, which is not committed. Each script rewrites its files in `outputs/`. Parts B and C import the cleaning steps from `code/part_a.py`, so the Tier-2 pool is built in one place only.
@@ -58,9 +60,17 @@ sum of per_capita_income_inr = 20888529
 
 ### Additional analysis (beyond the brief)
 
-`code/part_c.py` also writes two extra files. They do not change any required output.
+These files go further than the brief asks. None of them changes a required output, and every file name starts with `extra_`.
+
+**From `code/part_c.py`:**
 - `outputs/extra_shortlist_means.txt`: the shortlist's mean score and mean z-scores, used by the KPI tree.
-- `outputs/extra_stability_detail.csv`: the rank of every district that reaches any top ten, under each of the four weight sets. It shows exactly where each borderline district drops out.
+- `outputs/extra_stability_detail.csv`: the rank, under each of the four weight sets, of the 14 districts that reach at least one of the four top tens.
+
+**From `code/extras.py`** (headline values are in `outputs/extra_results.txt`):
+- **Full weight sweep** (`outputs/extra_weight_sweep.csv`): this tests every weighting on a 0.05 grid with each weight at least 0.05, which is 171 weightings, instead of the brief's four. Only 1225 makes the top ten in every one. The six stable districts make it in between 140 and 171 of the 171 (81.8713% to 100.0000%). The four borderline districts make it in between 66 and 97 (38.5965% to 56.7251%), so the sweep agrees with the four-set test.
+- **Income guardrail per district** (`outputs/extra_income_check.csv`): income has no weight in the score, so this shows where each shortlisted district sits against the Tier-2 mean income (INR 85,338.1682). Two are below it, 1210 (INR 76,130) and 1167 (INR 72,539), and both are already borderline.
+- **Measured-data check** (`outputs/extra_measured_only_top10.csv`): this re-scores the pool without the 7 Tier-2 districts whose internet value was filled with the mean. Nine of the ten shortlisted districts remain. 1125 drops out and 1145 comes in, so the mean-filling decides only one borderline place.
+- **Pre-submit self-check** (`code/check_submission.py`): this checks that every required file exists, that the results keys and their order and the CSV headers and row counts match the brief, that the fingerprint matches, and that the memo is at most 300 words. It also checks that there are no links, dollar amounts, image or PDF files, or unfinished placeholders.
 
 ## AI-help note
 
