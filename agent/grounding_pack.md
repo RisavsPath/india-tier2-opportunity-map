@@ -16,7 +16,7 @@ Paste this whole file, after `agent/agent_spec.md`, as the first message of the 
 | 8 | Correlations among the three scored criteria | growth–literacy 0.1664, growth–internet −0.0237, literacy–internet 0.4018 | outputs/part_b_results.txt |
 | 9 | Score formula | 0.40 × z_growth + 0.30 × z_literacy + 0.30 × z_internet (z over the Tier-2 pool) | brief, code/part_c.py |
 | 10 | Base top ten (district_id, name, state, score) | 1225 Jainagar, West Bengal, 1.9207; 1130 Jaigarh, Tamil Nadu, 1.5845; 1150 Surnagar, Kerala, 1.5521; 1146 Shivgarh, Kerala, 1.3984; 1123 Devora, Tamil Nadu, 1.2279; 1148 Devganj, Kerala, 1.1946; 1210 Bhaur, Odisha, 1.0724; 1125 Lakpally, Tamil Nadu, 1.0523; 1142 Laknagar, Kerala, 0.9229; 1167 Ramwada, Punjab, 0.8868 | outputs/part_c_top10.csv |
-| 11 | Eleventh district's score (just below the cut-off) | 0.7915 | outputs/part_c_results.txt |
+| 11 | Eleventh district's score (just below the cut-off) | 0.7915; gap to rank 10 = 0.8868 − 0.7915 = 0.0953 | outputs/part_c_results.txt |
 | 12 | Overlap of each alternative top ten with the base top ten | growth 9, literacy 9, digital 7 | outputs/part_c_results.txt |
 | 13 | Districts in the top ten under all four weight sets | 6: 1123; 1130; 1146; 1148; 1150; 1225 | outputs/part_c_results.txt |
 | 14 | Distinct states in the top ten | 5 | outputs/part_c_results.txt |
@@ -25,9 +25,9 @@ Paste this whole file, after `agent/agent_spec.md`, as the first message of the 
 ## Decision guidelines
 
 1. **Stability beats rank.** A district that stays in the top ten under all four weight sets is a firm recommendation. A district that drops out under any one set is borderline, however high its base rank.
-2. **Small gaps are ties.** Two scores that differ by less than about 0.1 (the gap between rank 10 and rank 11 is 0.0953) are treated as roughly equal. The cut-off at ten is a budget line, not a natural break.
-3. **Never decide on one number.** A district is not recommended or dropped on its score alone. Check which criterion drives the score, and whether purchasing power (income, a guardrail) supports it.
-4. **Correlated indicators are weighted once.** If two indicators correlate above 0.70, only one of them gets a weight. Income is excluded for this reason, not because it is unimportant.
+2. **Small gaps are not separations.** Scores closer than the rank-10 to rank-11 gap (0.8868 − 0.7915 = 0.0953) are not treated as a meaningful difference, so the cut-off at ten is a budget line, not a natural break.
+3. **Never decide on one number.** A district is not recommended or dropped on its score alone: check which criterion drives it and whether it survives the alternative weights. District-level income is not in this pack, so say purchasing power still needs a check.
+4. **Correlated indicators are weighted once.** If two indicators have a correlation above 0.70 in absolute value, only one of them gets a weight. Income is excluded for this reason, not because it is unimportant.
 5. **Weights are a judgement.** Present the base weights as leadership's choice, and always show how the list changes under the alternatives.
 
 ## Guardrails

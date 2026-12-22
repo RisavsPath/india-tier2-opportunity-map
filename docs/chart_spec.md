@@ -79,4 +79,4 @@
 
 ## Dashboard layout
 
-Use a tiled layout with the shortlist across the top and the state growth chart and correlation heatmap side by side below it. Selecting a state bar filters the shortlist to districts from that state and recalculates the heatmap from that state's cleaned Tier-2 district records, using the same indicators and colour scale. Give readers a State filter with an All states default and keep it in sync with the bar selection. The tables above show the All states view.
+Use a tiled layout with the shortlist across the top and the state growth chart and correlation heatmap side by side below it. Selecting a state bar filters the shortlist to districts from that state; the heatmap stays on the pooled Tier-2 matrix shown below, because with 8 or 9 districts per state a state-level correlation would be unreliable. Give readers a State filter with an All states default and keep it in sync with the bar selection. The tables above show the All states view.

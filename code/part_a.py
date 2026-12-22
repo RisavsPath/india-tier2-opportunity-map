@@ -30,6 +30,8 @@ def build():
     r["distinct_state_spellings_before"] = count_distinct(demo["state"])
     r["impossible_literacy"] = int((demo["literacy_pct"] > 100).sum())
     r["zero_population_2021"] = int((demo["population_2021"] == 0).sum())
+    r["blank_internet"] = int(econ["internet_users_pct"].isna().sum())
+    r["blank_smartphone"] = int(econ["smartphone_users_pct"].isna().sum())
 
     # 3. standardise state
     demo = demo.copy()
@@ -43,8 +45,6 @@ def build():
     demo.loc[demo["literacy_pct"] > 100, "literacy_pct"] = median_lit
 
     # 5. blank digital indicators -> mean of the table as read (computed before filling)
-    r["blank_internet"] = int(econ["internet_users_pct"].isna().sum())
-    r["blank_smartphone"] = int(econ["smartphone_users_pct"].isna().sum())
     mean_int = econ["internet_users_pct"].mean()
     mean_smart = econ["smartphone_users_pct"].mean()
     r["mean_internet_observed"] = float(mean_int)

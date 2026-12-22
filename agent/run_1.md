@@ -4,7 +4,7 @@
 
 ## Message 1 (exact)
 
-The full text of `agent/agent_spec.md`, followed by the full text of `agent/grounding_pack.md`, then:
+<!-- TODO: paste the full text exactly as sent: agent/agent_spec.md, then agent/grounding_pack.md, then the line below -->
 
 > Please confirm you will follow these instructions and use only this grounding pack.
 

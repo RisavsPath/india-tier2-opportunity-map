@@ -1,6 +1,6 @@
 # Baseline run (no specification, no grounding pack)
 
-**Assistant used:** <!-- TODO: e.g. free ChatGPT / Gemini, and the date -->
+**Assistant used:** <!-- TODO: name of the free chat assistant used, and the date -->
 
 Fresh chat, nothing pasted before this message.
 

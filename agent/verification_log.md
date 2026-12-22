@@ -14,6 +14,8 @@
 
 ## Defects found across the two replies
 
+<!-- If the guided reply truly had no defect, replace this list with a precise account of what was tested (every number, id and name compared with outputs/) -->
+
 1. <!-- e.g. the baseline named real-world cities that are not in our data at all (a fact not in the grounding pack) -->
 2. <!-- e.g. a claim of cause, a wrong number, or a recommendation the numbers do not support -->
 

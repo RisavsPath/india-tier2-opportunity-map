@@ -24,9 +24,9 @@ All values come from files in `outputs/`. The shortlist means are written by `co
 
 | Guardrail | Formula / value | How pushing the North Star could damage it | Owner |
 |---|---|---|---|
-| Tier-2 purchasing power | `tier2_mean_income_inr` = INR 85,338.1682 (`part_a_results.txt`) | Income has no weight in the score, so a shortlist chasing growth and literacy could pick districts where shoppers cannot afford the brand. | Pricing & Revenue Manager |
-| Share of imputed internet values | `blank_internet / economy_rows` = 14 / 246 = 0.0569 (5.69%) | 14 districts carry the observed mean 27.9530 rather than a measured value, so more imputation would push scores towards the middle without anyone noticing. | Data Engineering Lead |
-| Districts lost to the join and to the zero-population rule | `economy_only_rows` = 10; step-7 drops = `inner_merge_rows − rows_after_dropping_zero_population` = 236 − 234 = 2 | Districts with missing records are silently excluded from scoring, so the "best ten" can only be the best of the districts with complete data. | Data Engineering Lead |
+| Tier-2 purchasing power | `tier2_mean_income_inr` = INR 85,338.1682 (`part_a_results.txt`) | Income has no weight, so chasing a higher score could fill the list with districts whose income sits below this pool mean, and the launch would then reach shoppers who cannot afford the brand. | Pricing & Revenue Manager |
+| Share of imputed internet values | `blank_internet / economy_rows` = 14 / 246 = 0.0569 (5.69%) | 14 districts carry the observed mean 27.9530 instead of a measured value. A team pushing the score could be tempted to accept more blanks (fill instead of chase the source) because filling is fast, and that raises this share and lowers trust in the internet criterion. | Data Engineering Lead |
+| Districts lost to the join and to the zero-population rule | `economy_only_rows` = 10; step-7 drops = `inner_merge_rows − rows_after_dropping_zero_population` = 236 − 234 = 2 | Pressure to report a higher score could lead to tighter exclusion rules that remove weak or messy districts. That raises this count and makes the shortlist look better only because fewer districts were compared. | Data Engineering Lead |
 | Shortlist state spread | `top10_states_distinct` = 5 (`part_c_results.txt`) | Maximising the score can pile the list into a few states, which raises regional supply and marketing risk. | Supply Chain Planning Manager |
 
 ## What kind of tree this is

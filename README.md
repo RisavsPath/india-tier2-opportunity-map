@@ -4,7 +4,7 @@
 
 The question: which ten Tier-2 districts should a consumer brand shortlist for its launch, and how firm is that list? This repository cleans and joins two synthetic district tables, checks the indicators for double counting, scores every Tier-2 district, stress-tests the shortlist under three other weightings, and packages the result for leadership.
 
-**Answer in one line:** six districts (1123, 1130, 1146, 1148, 1150, 1225) make the top ten under every weighting tested; the other four on the base list are borderline (`outputs/part_c_results.txt`).
+**Answer in one line:** six districts (1123, 1130, 1146, 1148, 1150, 1225) make the top ten under every weighting tested; the other 10 − 6 = 4 on the base list are borderline (`outputs/part_c_results.txt`).
 
 ## How to run
 
@@ -34,11 +34,11 @@ sum of per_capita_income_inr = 20888529
 ## Why each cleaning rule is reasonable
 
 1. **Duplicates are dropped (keep first):** an exact copy of a row is the same district recorded twice, so keeping it would double that district's weight in every mean.
-2. **Defects are counted before anything is changed:** the counts describe the raw data, so they must come before any fix touches it.
+2. **Defects are counted after de-duplication but before any fix:** counting after the duplicates are gone and before any replacement gives the true number of distinct defective districts, not copies of them or already-repaired values.
 3. **States are standardised:** "M.P." and "madhya pradesh" are the same state, and leaving them apart would split the state table into 19 groups instead of 12.
-4. **Impossible literacy (above 100) is replaced with the median of valid values:** the value is clearly a typing error but the district is otherwise valid. The median is not pulled by outliers, so a typical value is the safest stand-in.
-5. **Blank internet and smartphone values are filled with the mean:** a blank means "not reported", not "zero". Dropping the row would lose the district's other indicators, so the mean keeps the district at a neutral value.
-6. **Inner join on district_id:** a district can only be scored if both its demographics and its digital indicators exist. The 10 unmatched economy rows are counted rather than hidden.
+4. **Impossible literacy (above 100) is replaced with the median of valid values:** the value is a typing error in an otherwise valid district, and the median is a typical value that outliers cannot pull.
+5. **Blank internet and smartphone values are filled with the mean:** a blank means "not reported" rather than zero, and filling it with the mean keeps the district and its other indicators at a neutral value instead of dropping it.
+6. **Inner join on district_id:** a district can only be scored when both its demographics and its digital indicators exist, and the 10 unmatched economy rows are counted rather than hidden.
 7. **Zero 2021 population is dropped (not filled):** growth cannot be computed from a missing value, and any filled number would invent the criterion that carries the most weight.
 8. **Growth % is derived from the two populations:** this puts districts of very different sizes on one comparable scale.
 9. **Only Tier-2 is kept:** the brand's decision is about Tier-2, and Tier-1 or Tier-3 districts would shift the means and z-scores.
@@ -64,4 +64,4 @@ sum of per_capita_income_inr = 20888529
 
 ## AI-help note
 
-An AI coding assistant was used to help draft and review parts of the code (the structure of the cleaning function in `code/part_a.py` and the stress-test loop in `code/part_c.py`) and to review the written documents against the brief. Every script was run here, every number comes from the committed `outputs/` files, and I can explain every line. The two Part D runs in `agent/` were done by hand in a free chat assistant, as the brief requires.
+An AI coding assistant was used to help draft and review parts of the code (the structure of the cleaning function in `code/part_a.py` and the stress-test loop in `code/part_c.py`) and to review the written documents against the brief. Every script was run here, every number comes from the committed `outputs/` files, and I can explain every line. The two Part D runs in `agent/` are pasted verbatim from a free chat assistant, as the brief requires.
