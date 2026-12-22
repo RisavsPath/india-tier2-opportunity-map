@@ -1,0 +1,15 @@
+district_id,state,district,rank_base,rank_growth,rank_literacy,rank_digital,top10_in_sets
+1225,West Bengal,Jainagar,1,1,1,2,4
+1130,Tamil Nadu,Jaigarh,2,2,5,7,4
+1150,Kerala,Surnagar,3,3,3,3,4
+1146,Kerala,Shivgarh,4,10,2,1,4
+1123,Tamil Nadu,Devora,5,5,7,6,4
+1148,Kerala,Devganj,6,6,6,8,4
+1210,Odisha,Bhaur,7,4,8,22,3
+1125,Tamil Nadu,Lakpally,8,7,10,12,3
+1142,Kerala,Laknagar,9,13,9,5,3
+1167,Punjab,Ramwada,10,8,13,21,2
+1145,Kerala,Narganj,11,44,4,4,2
+1223,West Bengal,Shivgarh,12,14,21,10,1
+1164,Punjab,Lakabad,13,25,11,9,1
+1089,Maharashtra,Satwada,17,9,53,26,1

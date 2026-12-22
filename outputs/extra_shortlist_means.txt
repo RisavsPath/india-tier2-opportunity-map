@@ -1,0 +1,4 @@
+shortlist_mean_score = 1.2813
+shortlist_mean_z_growth = 1.5227
+shortlist_mean_z_literacy = 1.2624
+shortlist_mean_z_internet = 0.9782

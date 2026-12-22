@@ -2,7 +2,9 @@ import sys
 sys.path.insert(0, ".")
 sys.path.insert(0, "code")
 
-from helpers import count_distinct
+import pandas as pd
+
+from helpers import count_distinct, fmt
 from part_a import tier2_pool, write_results
 
 CRITERIA = {"z_growth": "growth_pct", "z_literacy": "literacy_pct", "z_internet": "internet_users_pct"}
@@ -47,7 +49,26 @@ def analyse(pool):
     r["stable_in_all_four_count"] = len(stable)
     r["stable_in_all_four_ids"] = "; ".join(str(i) for i in sorted(stable)) if stable else "none"
     r["top10_states_distinct"] = count_distinct(top10["state"])
-    return top10, r
+    return top10, r, df
+
+
+def extras(df, top10):
+    """Extra outputs (not in the brief's key lists): shortlist means for the KPI tree and,
+    for every district in any top ten, its rank under each weight set."""
+    means = {"shortlist_mean_score": top10["score"].mean()}
+    for z in CRITERIA:
+        means["shortlist_mean_" + z] = top10[z].mean()
+    sets = {"base": BASE, **ALTERNATIVES}
+    ranks = {}
+    for name, w in sets.items():
+        order = ranked(df, w)["district_id"].tolist()
+        ranks["rank_" + name] = {d: order.index(d) + 1 for d in order}
+    detail = pd.DataFrame(ranks)
+    detail = detail[(detail <= 10).any(axis=1)].copy()
+    detail["top10_in_sets"] = (detail <= 10).sum(axis=1)
+    names = df.set_index("district_id")[["state", "district"]]
+    detail = names.join(detail, how="inner").sort_values(by=["rank_base"])
+    return means, detail
 
 
 KEYS = ["rank_1_district_id", "rank_1_score", "rank_2_district_id", "rank_2_score",
@@ -56,8 +77,15 @@ KEYS = ["rank_1_district_id", "rank_1_score", "rank_2_district_id", "rank_2_scor
         "stable_in_all_four_count", "stable_in_all_four_ids", "top10_states_distinct"]
 
 if __name__ == "__main__":
-    top10, r = analyse(tier2_pool())
+    top10, r, df = analyse(tier2_pool())
     top10.to_csv("outputs/part_c_top10.csv", index=False, float_format="%.4f")
     write_results("outputs/part_c_results.txt", KEYS, r)
     print(open("outputs/part_c_results.txt").read())
     print(open("outputs/part_c_top10.csv").read())
+    means, detail = extras(df, top10)
+    with open("outputs/extra_shortlist_means.txt", "w", newline="\n") as f:
+        for k, v in means.items():
+            f.write(f"{k} = {fmt(float(v))}\n")
+    detail.to_csv("outputs/extra_stability_detail.csv", index_label="district_id")
+    print(open("outputs/extra_shortlist_means.txt").read())
+    print(open("outputs/extra_stability_detail.csv").read())
