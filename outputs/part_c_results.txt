@@ -1,0 +1,15 @@
+rank_1_district_id = 1225
+rank_1_score = 1.9207
+rank_2_district_id = 1130
+rank_2_score = 1.5845
+rank_3_district_id = 1150
+rank_3_score = 1.5521
+rank_10_district_id = 1167
+rank_10_score = 0.8868
+rank_11_score = 0.7915
+overlap_with_base_growth = 9
+overlap_with_base_literacy = 9
+overlap_with_base_digital = 7
+stable_in_all_four_count = 6
+stable_in_all_four_ids = 1123; 1130; 1146; 1148; 1150; 1225
+top10_states_distinct = 5
